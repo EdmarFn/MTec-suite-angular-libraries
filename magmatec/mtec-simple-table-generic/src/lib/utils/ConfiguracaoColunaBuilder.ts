@@ -17,7 +17,7 @@ export class ConfiguracaoColunaBuilder {
         this.configuracaoColuna.isColunaComIconeDeEdicao = colunaComIconeDeEdicao;
         this.configuracaoColuna.callbackWhenClicarNoIconeDeEdicao = callbackEdicao;
         this.configuracaoColuna.condicaoRestricaoDeVisibilidade = condicao;
-        this.addBotao("fas fa-edit", "ui-button-success", condicao, <any> callbackEdicao);
+        this.addBotao('pi pi-pencil', "ui-button-success", condicao, <any> callbackEdicao);
         return this;
     }
 
@@ -25,7 +25,7 @@ export class ConfiguracaoColunaBuilder {
         this.configuracaoColuna.isColunaComIconeDeExclusao = colunaComIconeDeExclusao;
         this.configuracaoColuna.callbackWhenClicarNoIconeDeExclusao = callbackEdicao;
         this.configuracaoColuna.condicaoRestricaoDeVisibilidade = condicao;
-        this.addBotao("fa fa-trash", "ui-button-danger", condicao, <any> callbackEdicao);
+        this.addBotao('pi pi-trash', "ui-button-danger", condicao, <any> callbackEdicao);
         return this;
     }
 
