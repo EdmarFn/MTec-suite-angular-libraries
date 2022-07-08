@@ -1,14 +1,14 @@
-import { Inject } from "@angular/core";
-import { Subject } from "rxjs";
-import { PaginaDeObjetos } from "../pojos/PaginaDeObjetos";
-import { UtilsJson } from "../uteis/UtilsJson";
-import { ServiceComPaginacao } from "../../interfaces/core/service-with-paginacao.interface";
-import { ServiceWithSubjectForCrud } from "../../interfaces/core/service-with-subject-for-crud.interface";
+import { Inject } from '@angular/core';
+import { Subject } from 'rxjs';
+import { PaginaDeObjetos } from '../pojos/PaginaDeObjetos';
+import { UtilsJson } from '../uteis/UtilsJson';
+import { ServiceComPaginacao } from '../../interfaces/core/service-with-paginacao.interface';
+import { ServiceWithSubjectForCrud } from '../../interfaces/core/service-with-subject-for-crud.interface';
 import { GrupoDeParametrosParaListagemLazy } from '../pojos/GrupoDeParametrosParaListagemLazy';
 import { ServiceWithNomeRecurso } from '../../interfaces/core/service-with-nome-recurso';
-import param from './../../../../node_modules/jquery-param/jquery-param';
+import * as param from './../../../jquery-param/jquery-param';
 import { HttpClient } from '@angular/common/http';
-
+/* tslint:disable */
 export abstract class GenericServiceReadOnly<T>
   implements
     ServiceComPaginacao,

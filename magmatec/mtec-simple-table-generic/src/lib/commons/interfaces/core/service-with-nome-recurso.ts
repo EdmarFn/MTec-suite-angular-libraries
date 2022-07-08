@@ -1,6 +1,4 @@
-import { Subject } from "rxjs";
-import { Identificavel } from "../utils/Identificavel";
-
+/* tslint:disable */
 export interface ServiceWithNomeRecurso {
     obterNomeRecurso(): String;
 }

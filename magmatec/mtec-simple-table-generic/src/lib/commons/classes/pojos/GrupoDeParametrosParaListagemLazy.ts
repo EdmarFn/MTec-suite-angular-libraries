@@ -1,3 +1,4 @@
+/* tslint:disable */
 export class GrupoDeParametrosParaListagemLazy {
     public parametrosDeOrdenacao: String[] = [];
     public parametrosDeBusca: String[] = [];

@@ -3,6 +3,7 @@ import { ItemDropDown } from './../../interfaces/utils/ItemDropDown';
 import { Identificavel } from '../../interfaces/utils/Identificavel';
 import { Distinguivel } from '../../interfaces/utils/Distinguivel';
 // @dynamic
+/* tslint:disable */
 export class UtilsArray {
     public static removerIndiceDeUmArray(array: Array<any>, indice: number) {
         array.splice(indice, 1);

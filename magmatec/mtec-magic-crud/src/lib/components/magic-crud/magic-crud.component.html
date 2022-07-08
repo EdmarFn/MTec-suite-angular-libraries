@@ -1,0 +1,18 @@
+
+<div>
+<div class="flex flex-row" >
+  <div class="border-round m-2">
+    <button pButton pTooltip="Voltar" icon="pi pi-arrow-left" (click)="voltar()" class="p-button-secondary" iconPos="left" label=""></button>
+</div>
+  <div class="border-round m-2">
+      <button pButton pTooltip="Novo" icon="pi pi-plus" (click)="abrirFormulario(getRepositoryMetadata(), getMetadataClass(), null)" class="p-button-success" iconPos="left" label=""></button>
+  </div>
+  
+</div>
+  <div class="p-col">
+<mt-simple-table-generic [colunas]="configuracoesColunas" (whenObjetoSelecionado)="onObjetoSelecionado($event)" [serviceComPaginacao]="service" [objetos]='valorFormControl'></mt-simple-table-generic>
+</div>
+</div>
+<p-confirmDialog  acceptLabel="Sim" rejectLabel="Não"  header="Confirmação remoção" icon="pi pi-exclamation-triangle"></p-confirmDialog>
+<app-auto-message-generic-to-service [serviceComSubjectsParaCrud]="service"></app-auto-message-generic-to-service>
+

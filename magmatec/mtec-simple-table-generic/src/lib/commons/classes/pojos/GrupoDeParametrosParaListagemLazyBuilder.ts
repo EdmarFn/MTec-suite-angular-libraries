@@ -1,7 +1,7 @@
-import { TipoOrdenacao } from "../../enums/TipoOrdenacao";
-import { GrupoDeParametrosParaListagemLazy } from "./GrupoDeParametrosParaListagemLazy";
-import { UtilsArray } from "../uteis/UtilsArray";
-
+import { TipoOrdenacao } from '../../enums/TipoOrdenacao';
+import { GrupoDeParametrosParaListagemLazy } from './GrupoDeParametrosParaListagemLazy';
+import { UtilsArray } from '../uteis/UtilsArray';
+/* tslint:disable */
 export class GrupoDeParametrosParaListagemLazyBuilder {
   private constructor(private grupoDeParametrosParaListagemLazy: GrupoDeParametrosParaListagemLazy) {
 

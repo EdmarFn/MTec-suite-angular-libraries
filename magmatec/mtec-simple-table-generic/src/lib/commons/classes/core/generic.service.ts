@@ -6,10 +6,10 @@ import { ServiceComPaginacao } from '../../interfaces/core/service-with-paginaca
 import { ServiceWithSubjectForCrud } from '../../interfaces/core/service-with-subject-for-crud.interface';
 import { GrupoDeParametrosParaListagemLazy } from '../pojos/GrupoDeParametrosParaListagemLazy';
 import { ServiceWithNomeRecurso } from '../../interfaces/core/service-with-nome-recurso';
-import param from '../../../../node_modules/jquery-param/jquery-param';
 import { GrupoDeParametrosParaListagemLazyBuilder } from '../pojos/GrupoDeParametrosParaListagemLazyBuilder';
 import { HttpClient } from '@angular/common/http';
 import { ErroDescription } from './ErroDescription';
+import * as param from '../../../jquery-param/jquery-param';
 
 export interface Parametro {
   nome: string;
