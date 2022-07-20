@@ -6,8 +6,8 @@ import { ServiceComPaginacao } from '../../interfaces/core/service-with-paginaca
 import { ServiceWithSubjectForCrud } from '../../interfaces/core/service-with-subject-for-crud.interface';
 import { GrupoDeParametrosParaListagemLazy } from '../pojos/GrupoDeParametrosParaListagemLazy';
 import { ServiceWithNomeRecurso } from '../../interfaces/core/service-with-nome-recurso';
-import * as param from './../../../jquery-param/jquery-param';
 import { HttpClient } from '@angular/common/http';
+import { toParam } from '../../../utils/toParam';
 /* tslint:disable */
 export abstract class GenericServiceReadOnly<T>
   implements
@@ -100,7 +100,7 @@ const _this = this ? this: service;
   }
 
   convertObjectToUrlParams(objeto: any): String {
-    return decodeURIComponent(param(objeto))
+    return decodeURIComponent(toParam(objeto))
       .split('[]')
       .join('');
   }

@@ -9,7 +9,7 @@ import { ServiceWithNomeRecurso } from '../../interfaces/core/service-with-nome-
 import { GrupoDeParametrosParaListagemLazyBuilder } from '../pojos/GrupoDeParametrosParaListagemLazyBuilder';
 import { HttpClient } from '@angular/common/http';
 import { ErroDescription } from './ErroDescription';
-import * as param from '../../../jquery-param/jquery-param';
+import { toParam } from '../../../utils/toParam';
 
 export interface Parametro {
   nome: string;
@@ -170,7 +170,7 @@ export abstract class GenericService<T extends Identificavel<any>>
 
   // tslint:disable-next-line:ban-types
   convertObjectToUrlParams(objeto: any): String {
-    return decodeURIComponent(param(objeto))
+    return decodeURIComponent(toParam(objeto))
       .split('[]')
       .join('');
   }
