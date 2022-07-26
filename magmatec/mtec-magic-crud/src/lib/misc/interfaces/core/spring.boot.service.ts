@@ -69,7 +69,10 @@ export abstract class SpringBootService<T extends ObjetoSpringDataRestIdentifica
 
     return this.obterEnderecoParaBuscaPorPaginaDeObjetos().then((enderecoParaBuscaPorPaginaDeObjetos: string) => {
 
-
+    if(parametrosParaBusca.parametrosDeBusca && parametrosParaBusca.parametrosDeBusca.length > 0) {
+      enderecoParaBuscaPorPaginaDeObjetos += '/search/findMagicCrud';
+      parametrosParaBuscaSpringBoot += '&' + this.convertObjectToUrlParams({parametrosDeBusca: parametrosParaBusca.parametrosDeBusca})
+    }
 
       const url = enderecoParaBuscaPorPaginaDeObjetos +
         '?' + parametrosParaBuscaSpringBoot;

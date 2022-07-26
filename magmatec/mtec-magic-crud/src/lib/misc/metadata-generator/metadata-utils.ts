@@ -6,6 +6,7 @@ import { ParameterOfDecorator } from './parameter-decorator';
 import { UtilsObjeto } from '../utils/UtilsObjeto';
 import { MetadataClass } from './metadata-class';
 import { Decorator } from './decorator';
+import { ConfigLabel } from './annotations/label';
 // import { Metadata } from 'src/app/metadata';
 
 
@@ -15,6 +16,20 @@ export class MetadataUtils {
 
   constructor(private metadata: RepositoryMetadata) {
 
+  }
+
+  getLabelOfField(field: Field): string {
+    let retorno = field.name;
+    const declaracaoDecoratorLabel = this.metadata.Decorators.Label;
+    if (this.ifFieldHasDecorator(field, this.metadata.Decorators.Label)) {
+
+      const configDefaultValue: ConfigLabel = this.getArgumentOfAnnotation(field,
+          declaracaoDecoratorLabel,
+          declaracaoDecoratorLabel.parameters.config) as ConfigLabel;
+      retorno = configDefaultValue.name;
+    }
+
+    return retorno;
   }
 
   public static toInstanceOfThisType(instanceWithoutType: any, metadataClass: MetadataClass): any {

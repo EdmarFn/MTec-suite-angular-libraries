@@ -1,6 +1,3 @@
-import { UtilsConstructors } from './UtilsConstructors';
-import { PaginaDeObjetos, InformacoesPaginacao } from '../pojos/PaginaDeObjetos';
-
 export class UtilsInput {
 
 

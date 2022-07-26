@@ -1,5 +1,4 @@
-import { Subject } from "rxjs";
-import { Identificavel } from "../utils/Identificavel";
+import { Subject } from 'rxjs';
 
 export interface ServiceWithSubjectForSaveObjects {
     getSubjectParaObjetosSalvos(): Subject<any>;

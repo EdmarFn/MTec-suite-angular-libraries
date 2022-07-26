@@ -22,7 +22,7 @@ export class GenericMessageLoadingComponent implements OnInit {
   }
   ngOnInit() {
 
-    this.messageLoadingService.getEventEmitter().subscribe((valor: boolean) => {
+    this.messageLoadingService.getEventEmitter().subscribe({next: (valor: boolean) => {
       if(valor) {
         if (!this.messageLoadingService.jaTemAlguemAcessado) {
           this.adicionarMensagemDeCarregamento();
@@ -32,7 +32,7 @@ export class GenericMessageLoadingComponent implements OnInit {
       } else {
         this.messageService.clear(this.key);
       }
-    });
+    }});
   }
 
   adicionarMensagemDeCarregamento() {

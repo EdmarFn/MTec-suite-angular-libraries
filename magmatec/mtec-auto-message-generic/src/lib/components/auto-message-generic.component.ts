@@ -6,6 +6,8 @@ import { ServiceWithNomeRecurso } from '../commons/interfaces/core/service-with-
 import { Identificavel } from '../commons/interfaces/utils/Identificavel';
 import { ServiceWithSubjectForCrud } from '../commons/interfaces/core/service-with-subject-for-crud.interface';
 import { UtilsArray } from '../commons/classes/uteis/UtilsArray';
+// tslint:disable:ban-types
+// tslint:disable:max-line-length
 @Component({
 
   selector: 'app-auto-message-generic',
@@ -39,15 +41,15 @@ export class AutoMessageGenericComponent implements OnInit {
       });
 
       this.serviceComSubjectsParaCrud.getSubjectParaErroAoExcluirObjetos().subscribe(error => {
-        this.mensagensService.adicionarMensagemDeErroNaUtilizacaoDeRecurso(<any> error, 'Ocorreu um erro ao remover as informações!', this.getKeyToast());
+        this.mensagensService.adicionarMensagemDeErroNaUtilizacaoDeRecurso(error as any, 'Ocorreu um erro ao remover as informações!', this.getKeyToast());
       });
 
       this.serviceComSubjectsParaCrud.getSubjectParaErroAoSalvarObjetos().subscribe(error => {
-        this.mensagensService.adicionarMensagemDeErroNaUtilizacaoDeRecurso(<any>  error, 'Ocorreu um erro ao salvar as informações!', this.getKeyToast());
+        this.mensagensService.adicionarMensagemDeErroNaUtilizacaoDeRecurso(error as any, 'Ocorreu um erro ao salvar as informações!', this.getKeyToast());
       });
 
       this.serviceComSubjectsParaCrud.getSubjectParaErroAoFazerLoadDeObjetos().subscribe(error => {
-        this.mensagensService.adicionarMensagemDeErroNaUtilizacaoDeRecurso(<any> error, 'Ocorreu um erro ao carregar as informações!', this.getKeyToast());
+        this.mensagensService.adicionarMensagemDeErroNaUtilizacaoDeRecurso(error as any, 'Ocorreu um erro ao carregar as informações!', this.getKeyToast());
       });
     }
   }
@@ -65,7 +67,7 @@ export class AutoMessageGenericComponent implements OnInit {
   }
 
   seElementoIsNgModelGroup(elemento) {
-    return elemento.constructor.name === "NgModelGroup";
+    return elemento.constructor.name === 'NgModelGroup';
   }
 
 
@@ -85,10 +87,10 @@ export class AutoMessageGenericComponent implements OnInit {
   }
 
   seNgModelPercenteceAoNgModelGroupComNomeReferencia(ngModel: NgModel, nomeReferencia: string[]): boolean {
-    const elementoParent = (<any>ngModel)._parent;
-    let retorno: boolean = false;
-    if(this.typeMatchNameModelGroupToFilter === 'exactlyMatch') {
-      retorno = this.seElementoIsNgModelGroup(elementoParent) && nomeReferencia && nomeReferencia.indexOf(elementoParent.name) != -1;
+    const elementoParent = (ngModel as any)._parent;
+    let retorno = false;
+    if (this.typeMatchNameModelGroupToFilter === 'exactlyMatch') {
+      retorno = this.seElementoIsNgModelGroup(elementoParent) && nomeReferencia && nomeReferencia.indexOf(elementoParent.name) !== -1;
     } else {
       retorno = this.seElementoIsNgModelGroup(elementoParent) && nomeReferencia && UtilsArray.seAlgumNomeNoArrayDeStringTemOMesmoInicioQueOTextoReferencia(nomeReferencia, elementoParent.name);
     }
@@ -106,6 +108,7 @@ export class AutoMessageGenericComponent implements OnInit {
       }
 
       if (key === 'required') {
+        // tslint:disable-next-line:no-unused-expression
         errors[key] && arrayRetorno.push('O campo "' + ngModel.name + '" é de preenchimento obrigatório');
       } else if (key === 'pattern') {
         arrayRetorno.push('O campo "' + ngModel.name + '" contém caracteres inválidos');
@@ -120,7 +123,7 @@ export class AutoMessageGenericComponent implements OnInit {
   }
 
   getDirectivesFromFormulario(formulario: NgForm): Array<NgModel> {
-    return formulario ? (<any>formulario)._directives : [];
+    return formulario ? (formulario as any)._directives : [];
   }
 
   seUmGenericServiceFoiInformado() {

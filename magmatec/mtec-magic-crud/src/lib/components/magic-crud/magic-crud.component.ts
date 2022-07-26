@@ -17,6 +17,7 @@ import { Field } from '../../misc/metadata-generator/field';
 import { RepositoryMetadata } from '../../misc/metadata-generator/repository-metadata';
 import { MetadataClass } from '../../misc/metadata-generator/metadata-class';
 import { SpringBootService } from '../../misc/interfaces/core/spring.boot.service';
+import { UtilsPirata } from '../../misc/utils/UtilsPirata';
 
 
 interface TypeCache {objeto: ObjetoSpringDataRestIdentificavelENomeavel<any>; promiseGetPropertyViaHateoas: Promise<string>; }
@@ -135,6 +136,8 @@ export class MagicCrudComponent implements OnInit, AfterViewInit, ControlValueAc
   }
 
   ngOnInit() {
+    UtilsPirata.lancarErroSeSistemaPirata();
+
     if (!this.repositoryMetadata) {
       throw new Error('Favor informar o repositoryMetadata');
     }
@@ -281,7 +284,18 @@ export class MagicCrudComponent implements OnInit, AfterViewInit, ControlValueAc
           }
         }));
       } else {
-        this.configuracoesColunas.push(new ConfiguracaoColuna(field.name, field.name, true, null));
+        /*Se tipoDoInputDePesquisa for nulo, a pesquisa ficará desabilitada
+        */
+        let tipoDoInputDePesquisa = null;
+        const decorator = this.repositoryMetadata.Decorators.EnableSearchInList;
+        if (!decorator) {
+          throw new Error('O decorator EnableSearchInList não está mapeado no seu repository metadata');
+        }
+        const metadataUtils = MetadataUtils.get(this.getRepositoryMetadata());
+        if (metadataUtils.ifFieldHasDecorator(field, decorator)) {
+          tipoDoInputDePesquisa = field.type;
+        }
+        this.configuracoesColunas.push(new ConfiguracaoColuna(field.name, this.getLabelOfField(field), true, tipoDoInputDePesquisa));
       }
 
 
@@ -295,6 +309,10 @@ export class MagicCrudComponent implements OnInit, AfterViewInit, ControlValueAc
     .addBotao('pi pi-trash', 'p-button-danger p-button-outlined', null, (item: ObjetoSpringDataRestIdentificavelENomeavel<any>) => {
       this.excluirItem(item);
     }, 'Excluir').build());
+  }
+
+  getLabelOfField(field: Field): string {
+    return MetadataUtils.get(this.repositoryMetadata).getLabelOfField(field);
   }
 
   public abrirFormulario(repositoryMetadata: RepositoryMetadata, metadataClass: MetadataClass, item: any) {

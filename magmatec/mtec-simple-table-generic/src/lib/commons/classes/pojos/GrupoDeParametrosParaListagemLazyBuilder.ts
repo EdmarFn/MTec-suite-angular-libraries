@@ -7,7 +7,7 @@ export class GrupoDeParametrosParaListagemLazyBuilder {
 
   }
   public static toParametroBusca(nomeCampo: String, textoBusca: String, tipoComparacao: String = 'like'): String {
-    return nomeCampo + ',' + textoBusca + ',' + tipoComparacao;
+    return nomeCampo + '<>' + textoBusca + '<>' + tipoComparacao;
   }
 
   static new(grupo?: GrupoDeParametrosParaListagemLazy): GrupoDeParametrosParaListagemLazyBuilder {

@@ -19,6 +19,7 @@ import { IdentificavelENomeavel } from '../../misc/interfaces/utils/Identificave
 import { UtilsComponentsPrime } from '../../misc/utils/UtilsComponentsPrime';
 import { RepositorioOpcoes } from '../../misc/interfaces/utils/RepositorioOpcoes';
 import { RegistryOfFieldsWithDefaultValue } from '../../misc/interfaces/utils/RegistryOfFieldsWithDefaultValue';
+import { ConfigLabel } from '../../misc/metadata-generator/annotations/label';
 
 // tslint:disable:component-selector
 @Component({
@@ -512,8 +513,8 @@ export class MagicFormComponent implements OnInit {
     return valorDoField === undefined || valorDoField === null || (valorDoField && valorDoField === '');
   }
 
-  // beforeSaveEachItemInArray() {
-  //   return (objetoInSaving) => this.tratarCompositeIdAntesDeSalvaObjetos(objetoInSaving);
-  // }
+  getLabelOfField(field: Field): string {
+    return MetadataUtils.get(this.repositoryMetadata).getLabelOfField(field);
+  }
 
 }

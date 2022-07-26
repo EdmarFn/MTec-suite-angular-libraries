@@ -4,7 +4,7 @@
   <ng-container  *ngFor="let field of obterFieldsDaMetadataClass(obterRepositoryMetadata(),obterMetadataClass()); let i = index">
     <div *ngIf="!ifFieldIsArray(field)" [hidden]="(ifFieldIsId(field) && !ifFieldHasAnnotationDropDown(field, obterRepositoryMetadata())) || seFieldDependeDeOutroAindaNulo(field) || (ifFieldHasAnnotation(field, obterRepositoryMetadata().Decorators.HiddenIfNullOrEmpty, obterRepositoryMetadata()) && seValorDoFieldEstaNuloNoForm(field))" class="p-col-3">
       <div class="p-col-4">
-      <label style="font-weight: bold;" for="{{field.name}}">{{field.name | titlecase }}</label>
+      <label style="font-weight: bold;" for="{{field.name}}">{{getLabelOfField(field) | titlecase }}</label>
     </div>
       <input  *ngIf="ifSimpleField(field, obterRepositoryMetadata())" pInputText type="text" name="{{field.name}}" [disableControl]="ifFieldHasAnnotation(field, obterRepositoryMetadata().Decorators.DisabledToEdit, obterRepositoryMetadata())"
           formControlName="{{field.name}}"

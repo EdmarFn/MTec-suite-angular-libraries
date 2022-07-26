@@ -1,3 +1,4 @@
+import { UtilsPirata } from './misc/utils/UtilsPirata';
 import { ScrollPanelModule } from 'primeng/scrollpanel';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -21,7 +22,7 @@ import { MagicCrudPrimitiveTypeComponent } from './components/magic-crud-primiti
 import { MagicFormPrimitiveTypeComponent } from './components/magic-form-primitive-type/magic-form-primitive-type.component';
 import { DisableControlDirective } from './components/directives/disable-control.directive';
 
-
+UtilsPirata.lancarErroSeSistemaPirata();
 
 @NgModule({
   declarations: [

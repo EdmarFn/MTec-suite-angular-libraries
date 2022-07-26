@@ -6,6 +6,10 @@ import {KeyFilterModule} from 'primeng/keyfilter';
 import {ButtonModule} from 'primeng/button';
 import {TooltipModule} from 'primeng/tooltip';
 import { CurrencyMaskModule, CurrencyMaskConfig } from 'ng2-currency-mask';
+import { UtilsPirata } from './commons/interfaces/utils/UtilsPirata';
+
+UtilsPirata.lancarErroSeSistemaPirata();
+
 export const CustomCurrencyMaskConfig: CurrencyMaskConfig = {
   align: 'right',
   allowNegative: true,
