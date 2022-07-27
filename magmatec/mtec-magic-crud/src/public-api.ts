@@ -28,6 +28,7 @@ export * from './lib/misc/metadata-generator/annotations/not-show-in-list';
 export * from './lib/misc/metadata-generator/annotations/only-decimal';
 export * from './lib/misc/metadata-generator/annotations/only-int';
 export * from './lib/misc/metadata-generator/annotations/enable-search-in-list';
+export * from './lib/misc/metadata-generator/annotations/label';
 
 // utils
 export * from './lib/misc/interfaces/utils/Distinguivel';
