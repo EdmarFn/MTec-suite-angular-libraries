@@ -19,7 +19,6 @@ import { IdentificavelENomeavel } from '../../misc/interfaces/utils/Identificave
 import { UtilsComponentsPrime } from '../../misc/utils/UtilsComponentsPrime';
 import { RepositorioOpcoes } from '../../misc/interfaces/utils/RepositorioOpcoes';
 import { RegistryOfFieldsWithDefaultValue } from '../../misc/interfaces/utils/RegistryOfFieldsWithDefaultValue';
-import { ConfigLabel } from '../../misc/metadata-generator/annotations/label';
 
 // tslint:disable:component-selector
 @Component({
@@ -469,6 +468,10 @@ export class MagicFormComponent implements OnInit {
     && !this.ifFieldHasAnnotationDropDown(field, repositoryMetadata)
     && !this.ifFieldHasAnnotation(field, repositoryMetadata.Decorators.Money, repositoryMetadata)
     && !this.ifFieldHasAnnotation(field, repositoryMetadata.Decorators.OnlyInt, repositoryMetadata)
+    && !this.ifFieldHasAnnotation(field, repositoryMetadata.Decorators.TelMask, repositoryMetadata)
+    && !this.ifFieldHasAnnotation(field, repositoryMetadata.Decorators.CnpjMask, repositoryMetadata)
+    && !this.ifFieldHasAnnotation(field, repositoryMetadata.Decorators.CpfMask, repositoryMetadata)
+    && !this.ifFieldHasAnnotation(field, repositoryMetadata.Decorators.CepMask, repositoryMetadata)
     && !this.ifFieldIsBoolean(field);
   }
 

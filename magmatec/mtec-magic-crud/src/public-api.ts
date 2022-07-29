@@ -29,6 +29,10 @@ export * from './lib/misc/metadata-generator/annotations/only-decimal';
 export * from './lib/misc/metadata-generator/annotations/only-int';
 export * from './lib/misc/metadata-generator/annotations/enable-search-in-list';
 export * from './lib/misc/metadata-generator/annotations/label';
+export * from './lib/misc/metadata-generator/annotations/cpf-mask';
+export * from './lib/misc/metadata-generator/annotations/cep-mask';
+export * from './lib/misc/metadata-generator/annotations/cnpj-mask';
+export * from './lib/misc/metadata-generator/annotations/tel-mask';
 
 // utils
 export * from './lib/misc/interfaces/utils/Distinguivel';

@@ -11,6 +11,26 @@
           placeholder="{{field.name}}"
           autofocus/>
 
+      <p-inputMask unmask="true"  *ngIf="ifFieldHasAnnotation(field, obterRepositoryMetadata().Decorators.CpfMask, obterRepositoryMetadata())" mask="999.999.999-99" type="text" name="{{field.name}}" [disableControl]="ifFieldHasAnnotation(field, obterRepositoryMetadata().Decorators.DisabledToEdit, obterRepositoryMetadata())"
+          formControlName="{{field.name}}"
+          placeholder="{{field.name}}"
+          autofocus></p-inputMask>
+
+          <p-inputMask unmask="true" *ngIf="ifFieldHasAnnotation(field, obterRepositoryMetadata().Decorators.CnpjMask, obterRepositoryMetadata())" mask="99.999.999/9999-99" type="text" name="{{field.name}}" [disableControl]="ifFieldHasAnnotation(field, obterRepositoryMetadata().Decorators.DisabledToEdit, obterRepositoryMetadata())"
+          formControlName="{{field.name}}"
+          placeholder="{{field.name}}"
+          autofocus></p-inputMask>
+
+          <p-inputMask unmask="true" *ngIf="ifFieldHasAnnotation(field, obterRepositoryMetadata().Decorators.TelMask, obterRepositoryMetadata())" mask="(99) 99999-999?9" type="text" name="{{field.name}}" [disableControl]="ifFieldHasAnnotation(field, obterRepositoryMetadata().Decorators.DisabledToEdit, obterRepositoryMetadata())"
+          formControlName="{{field.name}}"
+          placeholder="{{field.name}}"
+          autofocus></p-inputMask>
+
+          <p-inputMask unmask="true" *ngIf="ifFieldHasAnnotation(field, obterRepositoryMetadata().Decorators.CepMask, obterRepositoryMetadata())" mask="99999-999" type="text" name="{{field.name}}" [disableControl]="ifFieldHasAnnotation(field, obterRepositoryMetadata().Decorators.DisabledToEdit, obterRepositoryMetadata())"
+          formControlName="{{field.name}}"
+          placeholder="{{field.name}}"
+          autofocus></p-inputMask>
+
       <input *ngIf="ifFieldHasAnnotation(field, obterRepositoryMetadata().Decorators.Money, obterRepositoryMetadata())" pInputText currencyMask name="{{field.name}}" formControlName="{{field.name}}" placeholder="{{field.name}}" [options]="{ prefix: 'R$ ', thousands: '.', decimal: ',' }"
       />
       <input  *ngIf="ifFieldHasAnnotation(field, obterRepositoryMetadata().Decorators.OnlyInt, obterRepositoryMetadata())" pInputText type="text" name="{{field.name}}"
@@ -37,7 +57,7 @@
       </div>
     </div>
     <p-accordion *ngIf="ifFieldIsArray(field)">
-      <p-accordionTab header="{{field.name | titlecase }}">
+      <p-accordionTab header="{{getLabelOfField(field) | titlecase }}">
         <mtec-magic-crud *ngIf="ifFieldIsArray(field) && !ifGenericTypeOfArrayFieldIsNumberOrString(field)" formControlName="{{field.name}}" [metadataClass]="getMetadataClassOfGenericTypeInField(field)" [repositoryMetadata]="obterRepositoryMetadata()"></mtec-magic-crud>
         <mtec-magic-crud-primitive-type *ngIf="ifFieldIsArray(field) && ifGenericTypeOfArrayFieldIsNumberOrString(field)" formControlName="{{field.name}}" [primitiveType]="toGenericTypeOfArrayField(field)"></mtec-magic-crud-primitive-type>
       </p-accordionTab>
