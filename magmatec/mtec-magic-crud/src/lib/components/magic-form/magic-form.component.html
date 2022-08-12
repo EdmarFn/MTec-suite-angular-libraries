@@ -1,32 +1,32 @@
 <!-- <div style="height: 400px"> -->
   <p-scrollPanel [style]="{width: '100%', height: '600px'}">
-<div class="p-grid" [formGroup]="edicaoForm">
+<div class="grid" [formGroup]="edicaoForm">
   <ng-container  *ngFor="let field of obterFieldsDaMetadataClass(obterRepositoryMetadata(),obterMetadataClass()); let i = index">
-    <div *ngIf="!ifFieldIsArray(field)" [hidden]="(ifFieldIsId(field) && !ifFieldHasAnnotationDropDown(field, obterRepositoryMetadata())) || seFieldDependeDeOutroAindaNulo(field) || (ifFieldHasAnnotation(field, obterRepositoryMetadata().Decorators.HiddenIfNullOrEmpty, obterRepositoryMetadata()) && seValorDoFieldEstaNuloNoForm(field))" class="p-col-3">
-      <div class="p-col-4">
+    <div *ngIf="!ifFieldIsArray(field)" [hidden]="(ifFieldIsId(field) && !ifFieldHasAnnotationDropDown(field, obterRepositoryMetadata())) || seFieldDependeDeOutroAindaNulo(field) || (ifFieldHasAnnotation(field, obterRepositoryMetadata().Decorators.HiddenIfNullOrEmpty, obterRepositoryMetadata()) && seValorDoFieldEstaNuloNoForm(field))" class="col-3">
+      <div class="col-12">
       <label style="font-weight: bold;" for="{{field.name}}">{{getLabelOfField(field) | titlecase }}</label>
     </div>
-      <input  *ngIf="ifSimpleField(field, obterRepositoryMetadata())" pInputText type="text" name="{{field.name}}" [disableControl]="ifFieldHasAnnotation(field, obterRepositoryMetadata().Decorators.DisabledToEdit, obterRepositoryMetadata())"
+      <input style="width: 100%"  *ngIf="ifSimpleField(field, obterRepositoryMetadata())" pInputText type="text" name="{{field.name}}" [disableControl]="ifFieldHasAnnotation(field, obterRepositoryMetadata().Decorators.DisabledToEdit, obterRepositoryMetadata())"
           formControlName="{{field.name}}"
           placeholder="{{field.name}}"
           autofocus/>
 
-      <p-inputMask unmask="true"  *ngIf="ifFieldHasAnnotation(field, obterRepositoryMetadata().Decorators.CpfMask, obterRepositoryMetadata())" mask="999.999.999-99" type="text" name="{{field.name}}" [disableControl]="ifFieldHasAnnotation(field, obterRepositoryMetadata().Decorators.DisabledToEdit, obterRepositoryMetadata())"
+      <p-inputMask class="inputMaskGrid" unmask="true"  *ngIf="ifFieldHasAnnotation(field, obterRepositoryMetadata().Decorators.CpfMask, obterRepositoryMetadata())" mask="999.999.999-99" type="text" name="{{field.name}}" [disableControl]="ifFieldHasAnnotation(field, obterRepositoryMetadata().Decorators.DisabledToEdit, obterRepositoryMetadata())"
           formControlName="{{field.name}}"
           placeholder="{{field.name}}"
           autofocus></p-inputMask>
 
-          <p-inputMask unmask="true" *ngIf="ifFieldHasAnnotation(field, obterRepositoryMetadata().Decorators.CnpjMask, obterRepositoryMetadata())" mask="99.999.999/9999-99" type="text" name="{{field.name}}" [disableControl]="ifFieldHasAnnotation(field, obterRepositoryMetadata().Decorators.DisabledToEdit, obterRepositoryMetadata())"
+          <p-inputMask class="inputMaskGrid" unmask="true" *ngIf="ifFieldHasAnnotation(field, obterRepositoryMetadata().Decorators.CnpjMask, obterRepositoryMetadata())" mask="99.999.999/9999-99" type="text" name="{{field.name}}" [disableControl]="ifFieldHasAnnotation(field, obterRepositoryMetadata().Decorators.DisabledToEdit, obterRepositoryMetadata())"
           formControlName="{{field.name}}"
           placeholder="{{field.name}}"
           autofocus></p-inputMask>
 
-          <p-inputMask unmask="true" *ngIf="ifFieldHasAnnotation(field, obterRepositoryMetadata().Decorators.TelMask, obterRepositoryMetadata())" mask="(99) 99999-999?9" type="text" name="{{field.name}}" [disableControl]="ifFieldHasAnnotation(field, obterRepositoryMetadata().Decorators.DisabledToEdit, obterRepositoryMetadata())"
+          <p-inputMask class="inputMaskGrid" unmask="true" *ngIf="ifFieldHasAnnotation(field, obterRepositoryMetadata().Decorators.TelMask, obterRepositoryMetadata())" mask="(99) 99999-999?9" type="text" name="{{field.name}}" [disableControl]="ifFieldHasAnnotation(field, obterRepositoryMetadata().Decorators.DisabledToEdit, obterRepositoryMetadata())"
           formControlName="{{field.name}}"
           placeholder="{{field.name}}"
           autofocus></p-inputMask>
 
-          <p-inputMask unmask="true" *ngIf="ifFieldHasAnnotation(field, obterRepositoryMetadata().Decorators.CepMask, obterRepositoryMetadata())" mask="99999-999" type="text" name="{{field.name}}" [disableControl]="ifFieldHasAnnotation(field, obterRepositoryMetadata().Decorators.DisabledToEdit, obterRepositoryMetadata())"
+          <p-inputMask class="inputMaskGrid" unmask="true" *ngIf="ifFieldHasAnnotation(field, obterRepositoryMetadata().Decorators.CepMask, obterRepositoryMetadata())" mask="99999-999" type="text" name="{{field.name}}" [disableControl]="ifFieldHasAnnotation(field, obterRepositoryMetadata().Decorators.DisabledToEdit, obterRepositoryMetadata())"
           formControlName="{{field.name}}"
           placeholder="{{field.name}}"
           autofocus></p-inputMask>
@@ -45,8 +45,8 @@
           placeholder="{{field.name}}"
           autofocus></textarea>
 
-      <p-dropdown *ngIf="seCampoIsDeTipoMapeadoNoMetadata(field)" formControlName="{{field.name}}" filter="true" placeholder="Selecione" name="{{field.name}}" [options]="obterOpcoesDisponiveisSelecao(obterMetadataDoTipoDoCampo(field))"></p-dropdown>
-      <p-dropdown *ngIf="ifFieldHasAnnotationDropDown(field, obterRepositoryMetadata()) && !seFieldDependeDeOutroAindaNulo(field)" (onChange)="onChangePropertyNecessairilyToOther(obterRepositoryMetadata(),obterMetadataClass(), $event)" formControlName="{{field.name}}" filter="true" placeholder="Selecione" name="{{field.name}}" [options]="obterOpcoesDisponiveisSelecao(field.name)"></p-dropdown>
+      <p-dropdown style="display: grid" *ngIf="seCampoIsDeTipoMapeadoNoMetadata(field)" formControlName="{{field.name}}" filter="true" placeholder="Selecione" name="{{field.name}}" [options]="obterOpcoesDisponiveisSelecao(obterMetadataDoTipoDoCampo(field))"></p-dropdown>
+      <p-dropdown style="display: grid" *ngIf="ifFieldHasAnnotationDropDown(field, obterRepositoryMetadata()) && !seFieldDependeDeOutroAindaNulo(field)" (onChange)="onChangePropertyNecessairilyToOther(obterRepositoryMetadata(),obterMetadataClass(), $event)" formControlName="{{field.name}}" filter="true" placeholder="Selecione" name="{{field.name}}" [options]="obterOpcoesDisponiveisSelecao(field.name)"></p-dropdown>
       <mtec-magic-crud *ngIf="ifFieldIsArray(field) && !ifGenericTypeOfArrayFieldIsNumberOrString(field)" formControlName="{{field.name}}" [metadataClass]="getMetadataClassOfGenericTypeInField(field)" [repositoryMetadata]="obterRepositoryMetadata()"></mtec-magic-crud>
       <mtec-magic-crud-primitive-type *ngIf="ifFieldIsArray(field) && ifGenericTypeOfArrayFieldIsNumberOrString(field)" formControlName="{{field.name}}" [primitiveType]="toGenericTypeOfArrayField(field)"></mtec-magic-crud-primitive-type>
       <div *ngIf="!seFieldDependeDeOutroAindaNulo(field)" class="p-col">
@@ -56,14 +56,12 @@
         </small>
       </div>
     </div>
-    <p-accordion *ngIf="ifFieldIsArray(field)">
+    <p-accordion class="col-12" *ngIf="ifFieldIsArray(field)">
       <p-accordionTab header="{{getLabelOfField(field) | titlecase }}">
         <mtec-magic-crud *ngIf="ifFieldIsArray(field) && !ifGenericTypeOfArrayFieldIsNumberOrString(field)" formControlName="{{field.name}}" [metadataClass]="getMetadataClassOfGenericTypeInField(field)" [repositoryMetadata]="obterRepositoryMetadata()"></mtec-magic-crud>
         <mtec-magic-crud-primitive-type *ngIf="ifFieldIsArray(field) && ifGenericTypeOfArrayFieldIsNumberOrString(field)" formControlName="{{field.name}}" [primitiveType]="toGenericTypeOfArrayField(field)"></mtec-magic-crud-primitive-type>
       </p-accordionTab>
     </p-accordion>
-
-
 </ng-container>
 </div>
 </p-scrollPanel>

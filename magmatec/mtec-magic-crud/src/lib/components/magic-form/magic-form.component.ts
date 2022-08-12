@@ -1,3 +1,4 @@
+import { FieldGroupListBuilder } from './../../misc/classes/FieldGroupListBuilder';
 import { HttpClient } from '@angular/common/http';
 import { Component, OnInit, Input, Inject } from '@angular/core';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
@@ -19,6 +20,7 @@ import { IdentificavelENomeavel } from '../../misc/interfaces/utils/Identificave
 import { UtilsComponentsPrime } from '../../misc/utils/UtilsComponentsPrime';
 import { RepositorioOpcoes } from '../../misc/interfaces/utils/RepositorioOpcoes';
 import { RegistryOfFieldsWithDefaultValue } from '../../misc/interfaces/utils/RegistryOfFieldsWithDefaultValue';
+import { FieldGroup } from '../../misc/classes/FieldGroup';
 
 // tslint:disable:component-selector
 @Component({
@@ -30,6 +32,9 @@ export class MagicFormComponent implements OnInit {
 
   @Input()
   private repositoryMetadata: RepositoryMetadata;
+
+  @Input()
+  private fieldGroups: FieldGroup[] = new Array<FieldGroup>();
 
   edicaoForm: FormGroup;
   servicePrincipal: SpringBootService<any>;
@@ -48,7 +53,10 @@ export class MagicFormComponent implements OnInit {
               public config: DynamicDialogConfig,
               public ref: DynamicDialogRef,
               @Inject(getNameProvideBrainService()) public brainService: BrainServiceType,
-              private httpClient: HttpClient) { }
+              private httpClient: HttpClient) {
+    this.fieldGroups = FieldGroupListBuilder.get(this.metadataClass, this.repositoryMetadata, this.fieldGroups).build();
+
+               }
 
   ngOnInit() {
 
@@ -410,23 +418,6 @@ export class MagicFormComponent implements OnInit {
 
     return repositoriosEncontrados[0].itemsDisponiveisEscolha;
   }
-
-  // obterOpcoesDisponiveisSelecaoByNameField(nameField: string): Array<ItemDropDown> {
-  //   const repositoriosEncontrados = this.repositoriosOpcoes.filter((repositorio: RepositorioOpcoes) => {
-  //     return repositorio.chave === nameField;
-  //   });
-  //   if (!this.flagRepositoriosJaCarregados
-  //   && (repositoriosEncontrados.length === 0
-  //   || repositoriosEncontrados.length > 1)) {
-  //     return [];
-  //   } else if (repositoriosEncontrados.length === 0) {
-  //     throw new Error('Houve falha na busca por um repositório!');
-  //   } else if (repositoriosEncontrados.length > 1) {
-  //     throw new Error('Mais de um repositório foi encontrado na busca por repositórios!');
-  //   }
-
-  //   return repositoriosEncontrados[0].itemsDisponiveisEscolha;
-  // }
 
   salvar(formGroup: FormGroup) {
     if (this.objectForm) {
