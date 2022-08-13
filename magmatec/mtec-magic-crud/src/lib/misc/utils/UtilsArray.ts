@@ -66,7 +66,7 @@ export class UtilsArray {
 
 
     public static obterIndiceDoObjetoNaLista<T>(lista: Array<T>, chave: string, valor: any): number {
-        if(!lista) {
+        if (!lista) {
             return -1;
         }
 
@@ -93,6 +93,23 @@ export class UtilsArray {
       }
 
       return -1;
+  }
+
+  public static obterItensDaListaReferenciaQueFaltamNaLista<T>(listaReferencia: Array<T>,
+                                                               lista: Array<T>,
+                                                               nomePropriedadeComparacao: string): T[] {
+    const listaRetorno = listaReferencia;
+    listaReferencia = this.clone(listaRetorno);
+    lista.forEach(il => {
+      const indice: number = UtilsArray
+      .obterIndiceDoObjetoNaLista(listaRetorno,
+         nomePropriedadeComparacao,
+         UtilsObjeto.obterValorDeUmaPropriedadeNoObjeto(il, nomePropriedadeComparacao));
+      if (indice !== -1) {
+        this.removerIndiceDeUmArray(listaRetorno, indice);
+      }
+    });
+    return listaRetorno;
   }
 
 

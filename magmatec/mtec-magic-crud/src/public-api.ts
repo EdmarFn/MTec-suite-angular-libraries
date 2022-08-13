@@ -43,3 +43,7 @@ export * from './lib/misc/interfaces/utils/Nomeavel';
 export * from './lib/misc/interfaces/utils/ObjetoSpringDataRest';
 export * from './lib/misc/interfaces/utils/ObjetoSpringDataRestIdentificavel';
 export * from './lib/misc/interfaces/utils/Versionavel';
+
+// FieldGroup
+export * from './lib/misc/classes/FieldGroup';
+export * from './lib/misc/classes/FieldGroupListBuilder';

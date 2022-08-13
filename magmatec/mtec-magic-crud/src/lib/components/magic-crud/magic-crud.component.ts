@@ -18,6 +18,7 @@ import { RepositoryMetadata } from '../../misc/metadata-generator/repository-met
 import { MetadataClass } from '../../misc/metadata-generator/metadata-class';
 import { SpringBootService } from '../../misc/interfaces/core/spring.boot.service';
 import { UtilsPirata } from '../../misc/utils/UtilsPirata';
+import { FieldGroup } from '../../misc/classes/FieldGroup';
 
 
 interface TypeCache {objeto: ObjetoSpringDataRestIdentificavelENomeavel<any>; promiseGetPropertyViaHateoas: Promise<string>; }
@@ -94,6 +95,10 @@ export class MagicCrudComponent implements OnInit, AfterViewInit, ControlValueAc
   // tslint:disable-next-line:member-ordering
   @Input()
   private metadataClass: MetadataClass;
+
+  // tslint:disable-next-line:member-ordering
+  @Input()
+  private fieldGroups: FieldGroup[] = new Array<FieldGroup>();
 
   // tslint:disable-next-line:member-ordering
   @Input()
@@ -320,6 +325,7 @@ export class MagicCrudComponent implements OnInit, AfterViewInit, ControlValueAc
       data: {repositoryMetadata,
             metadataClass,
             objectForm: item,
+            fieldGroups: this.fieldGroups,
             saveFunction: this.saveFunction,
             afterSave: (object) => this.afterSave(object) },
       header: 'Formulário ' + UtilsString.toTitleCaseWithSpace(this.metadataClass.name),

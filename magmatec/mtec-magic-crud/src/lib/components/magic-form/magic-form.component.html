@@ -1,7 +1,9 @@
 <!-- <div style="height: 400px"> -->
   <p-scrollPanel [style]="{width: '100%', height: '600px'}">
 <div class="grid" [formGroup]="edicaoForm">
-  <ng-container  *ngFor="let field of obterFieldsDaMetadataClass(obterRepositoryMetadata(),obterMetadataClass()); let i = index">
+  <ng-container  *ngFor="let fieldGroup of getFieldGroups(); let i = index">
+  <ng-container  *ngFor="let field of getFieldsOfFieldGroup(fieldGroup); let i = index">
+    <mtec-magic-form-field-manager></mtec-magic-form-field-manager>
     <div *ngIf="!ifFieldIsArray(field)" [hidden]="(ifFieldIsId(field) && !ifFieldHasAnnotationDropDown(field, obterRepositoryMetadata())) || seFieldDependeDeOutroAindaNulo(field) || (ifFieldHasAnnotation(field, obterRepositoryMetadata().Decorators.HiddenIfNullOrEmpty, obterRepositoryMetadata()) && seValorDoFieldEstaNuloNoForm(field))" class="col-3">
       <div class="col-12">
       <label style="font-weight: bold;" for="{{field.name}}">{{getLabelOfField(field) | titlecase }}</label>
@@ -62,6 +64,7 @@
         <mtec-magic-crud-primitive-type *ngIf="ifFieldIsArray(field) && ifGenericTypeOfArrayFieldIsNumberOrString(field)" formControlName="{{field.name}}" [primitiveType]="toGenericTypeOfArrayField(field)"></mtec-magic-crud-primitive-type>
       </p-accordionTab>
     </p-accordion>
+</ng-container>
 </ng-container>
 </div>
 </p-scrollPanel>

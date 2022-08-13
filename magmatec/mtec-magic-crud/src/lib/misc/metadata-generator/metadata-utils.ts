@@ -57,11 +57,6 @@ export class MetadataUtils {
 
   getFieldsAsArray(metadataClass: MetadataClass): Field[] {
     return this.getPropertiesAsArray(metadataClass.fields);
-    const arrayFields: Field[] = new Array<Field>();
-    Object.keys(metadataClass.fields).forEach(key => {
-      arrayFields.push(metadataClass.fields[key]);
-    });
-    return arrayFields;
   }
 
   getFields(metadataClass: MetadataClass): Field[] {

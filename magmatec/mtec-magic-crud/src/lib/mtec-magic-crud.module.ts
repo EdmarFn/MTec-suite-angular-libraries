@@ -22,6 +22,7 @@ import { MagicCrudPrimitiveTypeComponent } from './components/magic-crud-primiti
 import { MagicFormPrimitiveTypeComponent } from './components/magic-form-primitive-type/magic-form-primitive-type.component';
 import { DisableControlDirective } from './components/directives/disable-control.directive';
 import {InputMaskModule} from 'primeng/inputmask';
+import { MagicFormFieldManagerComponent } from './components/magic-form/magic-form-field-manager/magic-form-field-manager.component';
 
 UtilsPirata.lancarErroSeSistemaPirata();
 
@@ -31,7 +32,8 @@ UtilsPirata.lancarErroSeSistemaPirata();
     MagicFormComponent,
     MagicCrudPrimitiveTypeComponent,
     MagicFormPrimitiveTypeComponent,
-    DisableControlDirective
+    DisableControlDirective,
+    MagicFormFieldManagerComponent
   ],
   imports: [
     CommonModule,

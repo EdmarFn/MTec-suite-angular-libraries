@@ -33,7 +33,6 @@ export class MagicFormComponent implements OnInit {
   @Input()
   private repositoryMetadata: RepositoryMetadata;
 
-  @Input()
   private fieldGroups: FieldGroup[] = new Array<FieldGroup>();
 
   edicaoForm: FormGroup;
@@ -53,13 +52,16 @@ export class MagicFormComponent implements OnInit {
               public config: DynamicDialogConfig,
               public ref: DynamicDialogRef,
               @Inject(getNameProvideBrainService()) public brainService: BrainServiceType,
-              private httpClient: HttpClient) {
-    this.fieldGroups = FieldGroupListBuilder.get(this.metadataClass, this.repositoryMetadata, this.fieldGroups).build();
+              private httpClient: HttpClient) {}
+  getFieldGroups(): FieldGroup[] {
+    return this.fieldGroups;
+  }
 
-               }
+  getFieldsOfFieldGroup(fieldGroup: FieldGroup): Field[] {
+    return fieldGroup.fields;
+  }
 
   ngOnInit() {
-
     if (this.config.data) {
       this.objectForm = this.config.data.objectForm;
       this.saveFunction = this.config.data.saveFunction;
@@ -69,10 +71,12 @@ export class MagicFormComponent implements OnInit {
         this.objectForm = this.metadataClass.newInstance();
       }
       this.afterSaveFunction = this.config.data.afterSave;
+      this.fieldGroups = this.config.data.fieldGroups;
     }
     if (!this.repositoryMetadata) {
       throw new Error('O repositoryMetadata deve ser informado.');
     }
+    this.fieldGroups = FieldGroupListBuilder.get(this.metadataClass, this.repositoryMetadata, this.fieldGroups).build();
     this.servicePrincipal = this.brainService.obterService(this.obterMetadataClass());
     this.edicaoForm = this.construirForm(this.repositoryMetadata, this.obterMetadataClass(), this.objectForm);
     // this.edicaoForm.valueChanges.subscribe(formData => {
