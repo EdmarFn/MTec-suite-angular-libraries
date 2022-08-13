@@ -1,12 +1,12 @@
 import { BrainServiceType, getNameProvideBrainService } from '../../misc/interfaces/core/brain.service.type';
 
 import { MagicFormComponent } from './../magic-form/magic-form.component';
-import { Component, OnInit, Input, forwardRef, AfterViewInit, Inject } from '@angular/core';
+import { Component, OnInit, Input, forwardRef, AfterViewInit, Inject, ViewChild } from '@angular/core';
 import { ConfirmationService } from 'primeng/api';
 import { DialogService } from 'primeng/dynamicdialog';
 
 import { NG_VALUE_ACCESSOR, ControlValueAccessor } from '@angular/forms';
-import { ConfiguracaoColuna, ConfiguracaoColunaBuilder } from '@magmatec/mtec-simple-table-generic';
+import { ConfiguracaoColuna, ConfiguracaoColunaBuilder, SimpleTableGenericComponent } from '@magmatec/mtec-simple-table-generic';
 import { UtilsArray } from '../../misc/utils/UtilsArray';
 import { MetadataUtils } from '../../misc/metadata-generator/metadata-utils';
 import { Nomeavel } from '../../misc/interfaces/utils/Nomeavel';
@@ -40,6 +40,8 @@ interface ParametroEntradaCacheadorPropertyViaHateoas {
   entryComponents: [MagicFormComponent],
 })
 export class MagicCrudComponent implements OnInit, AfterViewInit, ControlValueAccessor {
+  @ViewChild('tabelaListagem') tabelaListagem: SimpleTableGenericComponent;
+
   ngAfterViewInit(): void {
     this.saveFunction = this.loadSaveFunction();
     this.deleteFunction = this.loadDeleteFunction();
@@ -395,6 +397,21 @@ export class MagicCrudComponent implements OnInit, AfterViewInit, ControlValueAc
 
   refreshTable() {
     this.carregarConfiguracoesColunas(this.getMetadataClass(), this.fieldsToShow, this.service);
+    if (this.seAlgumFieldPossuiAnotacaoEnableSearchInList()) {
+      this.tabelaListagem.search();
+    }
+  }
+
+  seAlgumFieldPossuiAnotacaoEnableSearchInList(): boolean {
+    const metadataUtils = MetadataUtils.get(this.repositoryMetadata);
+    const fields = metadataUtils.getFieldsAsArray(this.metadataClass);
+    let retorno = false;
+    fields.forEach(field => {
+      if (metadataUtils.ifFieldHasDecorator(field, this.repositoryMetadata.Decorators.EnableSearchInList)) {
+        retorno = true;
+      }
+    });
+    return retorno;
   }
 
   afterSave(objeto: ObjetoSpringDataRestIdentificavelENomeavel<any>) {

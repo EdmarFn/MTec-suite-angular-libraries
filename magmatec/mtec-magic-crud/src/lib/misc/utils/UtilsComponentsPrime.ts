@@ -1,3 +1,4 @@
+import { UtilsObjeto } from './UtilsObjeto';
 import { UtilsInput } from './UtilsInput';
 import { ItemDropDown } from '../interfaces/utils/ItemDropDown';
 /* tslint:disable */
@@ -49,6 +50,12 @@ export class UtilsComponentsPrime {
 
   public static toItemDropDown<T>(item: T, getObject: (item: T) => any, getLabel: (item: T) => string): ItemDropDown {
     return {value: getObject(item), label: getLabel(item)};
+  }
+
+  public static toItemDropDownWithNameProperties<T>(item: T, propriedadeValue: string, propriedadeLabel: string): ItemDropDown {
+    const label = propriedadeLabel ? UtilsObjeto.obterValorDeUmaPropriedadeNoObjeto(item, propriedadeLabel): item;
+    const value = propriedadeValue ? UtilsObjeto.obterValorDeUmaPropriedadeNoObjeto(item, propriedadeValue): item;
+    return {value, label};
   }
 
   public static toListItemDropDown<T>(listaItems: Array<T>, getObject: (T) => any, getLabel: (T) => string): Array<ItemDropDown> {

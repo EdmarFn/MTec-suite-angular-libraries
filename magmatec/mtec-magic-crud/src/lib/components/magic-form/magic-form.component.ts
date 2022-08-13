@@ -5,23 +5,19 @@ import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { DynamicDialogConfig, DynamicDialogRef } from 'primeng/dynamicdialog';
 import { forkJoin } from 'rxjs';
 import { MetadataClass } from '../../misc/metadata-generator/metadata-class';
-import { ItemDropDown } from '../../misc/interfaces/utils/ItemDropDown';
 import { Field } from '../../misc/metadata-generator/field';
 import { RepositoryMetadata } from '../../misc/metadata-generator/repository-metadata';
 import { MetadataUtils } from '../../misc/metadata-generator/metadata-utils';
-import { ConfigDefaultValue } from '../../misc/metadata-generator/annotations/default-value';
 import { UtilsArray } from '../../misc/utils/UtilsArray';
 import { SpringBootService } from '../../misc/interfaces/core/spring.boot.service';
 import { getNameProvideBrainService, BrainServiceType } from '../../misc/interfaces/core/brain.service.type';
 import { UtilsObjeto } from '../../misc/utils/UtilsObjeto';
-import { Decorator } from '../../misc/metadata-generator/decorator';
 import { ConfigDropDown } from '../../misc/metadata-generator/annotations/dropdown';
 import { IdentificavelENomeavel } from '../../misc/interfaces/utils/IdentificavelENomeavel';
 import { UtilsComponentsPrime } from '../../misc/utils/UtilsComponentsPrime';
 import { RepositorioOpcoes } from '../../misc/interfaces/utils/RepositorioOpcoes';
-import { RegistryOfFieldsWithDefaultValue } from '../../misc/interfaces/utils/RegistryOfFieldsWithDefaultValue';
 import { FieldGroup } from '../../misc/classes/FieldGroup';
-
+// tslint:disable:max-line-length
 // tslint:disable:component-selector
 @Component({
   selector: 'mtec-magic-form',
@@ -91,6 +87,11 @@ export class MagicFormComponent implements OnInit {
     return this.repositoryMetadata;
   }
 
+  atualizarCampoNoForm(field: Field, valorCampo: any) {
+    const objeto = {};
+    objeto[field.name] = valorCampo;
+    this.edicaoForm.patchValue(objeto);
+  }
 
   private construirForm(repositoryMetadata: RepositoryMetadata, metadataClass: MetadataClass, objectForm: any): FormGroup {
     const fields: Field[] = this.obterFieldsDaMetadataClass(repositoryMetadata, metadataClass);
@@ -104,7 +105,19 @@ export class MagicFormComponent implements OnInit {
             metadataUtils.getClassInMetadataThatRepresentsTypeOfField(field)));
       }
       if (this.ifFieldHasAnnotationDropDown(field, this.repositoryMetadata)) {
-        this.adicionarRepositorioByFieldParaSelecao(field);
+        this.adicionarRepositorioByFieldParaSelecao(field).then(r => {
+          this.atualizarCampoNoForm(field, objectForm[field.name]);
+        });
+        // if (objectForm[field.name]) {
+          // const objetoVindoDoBack = objectForm[field.name];
+          // const declarationOfDecoratorDropDown = this.repositoryMetadata.Decorators.DropDown;
+          // const configDropDown: ConfigDropDown = metadataUtils
+          // .getArgumentOfAnnotation(field,
+          //                       declarationOfDecoratorDropDown,
+          //                       declarationOfDecoratorDropDown.parameters.config) as ConfigDropDown;
+          // const newLocal = UtilsComponentsPrime.toItemDropDownWithNameProperties(objetoVindoDoBack, configDropDown.nameOfPropertyValue, configDropDown.nameOfPropertyLabel);
+          // objectForm[field.name] = newLocal;
+        // }
       }
 
       if (this.ifFieldIsArray(field) && this.ifFieldHasArrayWithComplexTypes(field)) {
