@@ -53,8 +53,8 @@
     </div>
   </div>
   <p-accordion class="col-12" *ngIf="ifFieldIsArray(field)">
-    <p-accordionTab header="{{getLabelOfField(field) | titlecase }}">
-      <mtec-magic-crud *ngIf="ifFieldIsArray(field) && !ifGenericTypeOfArrayFieldIsNumberOrString(field)" formControlName="{{field.name}}" [metadataClass]="getMetadataClassOfGenericTypeInField(field)" [repositoryMetadata]="obterRepositoryMetadata()"></mtec-magic-crud>
-      <mtec-magic-crud-primitive-type *ngIf="ifFieldIsArray(field) && ifGenericTypeOfArrayFieldIsNumberOrString(field)" formControlName="{{field.name}}" [primitiveType]="toGenericTypeOfArrayField(field)"></mtec-magic-crud-primitive-type>
+    <p-accordionTab header="{{getLabelOfField(field) | titlecase }}" [selected]="true">
+      <mtec-magic-crud class="col-12" *ngIf="ifFieldIsArray(field) && !ifGenericTypeOfArrayFieldIsNumberOrString(field)" formControlName="{{field.name}}" [metadataClass]="getMetadataClassOfGenericTypeInField(field)" [repositoryMetadata]="obterRepositoryMetadata()"></mtec-magic-crud>
+      <mtec-magic-crud-primitive-type class="col-12" *ngIf="ifFieldIsArray(field) && ifGenericTypeOfArrayFieldIsNumberOrString(field)" formControlName="{{field.name}}" [primitiveType]="toGenericTypeOfArrayField(field)"></mtec-magic-crud-primitive-type>
     </p-accordionTab>
   </p-accordion>

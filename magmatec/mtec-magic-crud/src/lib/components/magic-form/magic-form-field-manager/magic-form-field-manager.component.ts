@@ -53,6 +53,10 @@ export class MagicFormFieldManagerComponent implements OnInit {
               private httpClient: HttpClient) { }
 
   ngOnInit(): void {
+    const accordionContent = document.getElementsByClassName('p-accordion-content');
+    for (const accordion of accordionContent as any) {
+        accordion.style.display = 'flex';
+    }
   }
 
   obterMetadataClass(): MetadataClass {
