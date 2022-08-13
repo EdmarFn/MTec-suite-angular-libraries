@@ -8,6 +8,22 @@ export class UtilsArray {
         array.splice(indice, 1);
     }
 
+    public static sortArrayByProperty(array: Array<any>, propertyName: string) {
+      if (!array) {
+        return array;
+      }
+      function compare( a, b ) {
+        if ( a[propertyName] < b[propertyName] ) {
+          return -1;
+        }
+        if ( a[propertyName] > b[propertyName] ) {
+          return 1;
+        }
+        return 0;
+      }
+      array.sort(compare);
+  }
+
     public static pushAll<T>(listaDestino: Array<T>, listaOrigem: Array<T>) {
       if (!listaDestino || !listaOrigem) {
         throw new Error('Listas informadas estão nulas');

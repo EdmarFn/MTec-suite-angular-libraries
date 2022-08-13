@@ -64,7 +64,7 @@ export class FieldGroupListBuilder {
             const posicaoDisponivel: number = this.obterPrimeiraPosicaoDisponivelNaLista();
             this.adicionarFieldGroup(fieldsQueFaltam, posicaoDisponivel, null, false, true);
         }
-
+        UtilsArray.sortArrayByProperty(this.fieldGroups, 'position');
         return this.fieldGroups;
     }
 }
