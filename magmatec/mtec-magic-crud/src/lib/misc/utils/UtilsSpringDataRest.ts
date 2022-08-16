@@ -13,7 +13,12 @@ export class UtilsSpringDataRest {
     const propriedadesWithClass = new Array<PropertyWithTypeClassChangeable>();
     const instanciaObjeto = functionToCreateNewInstance();
     const metadataUtils = MetadataUtils.get(repositoryMetadata);
-    const fieldsWithClassMapped = metadataUtils.getFieldsWithClassMapped(metadataUtils.getClass(instanciaObjeto.constructor.name));
+    const nomeConstrutorDoInstanciaObjeto = instanciaObjeto.constructor.name;
+    const metadataClass = metadataUtils.getClass(nomeConstrutorDoInstanciaObjeto);
+    if(metadataClass === null) {
+      throw new Error('Não foi possível obter uma metadataClass para o objeto cujo construtor tem o nome de ' + nomeConstrutorDoInstanciaObjeto);
+    }
+    const fieldsWithClassMapped = metadataUtils.getFieldsWithClassMapped(metadataClass);
     fieldsWithClassMapped.forEach((fieldWithClassMapped: Field) => {
       if (metadataUtils.ifFieldHasDecorator(fieldWithClassMapped, repositoryMetadata.Decorators.CompositeId)) {
         return;
