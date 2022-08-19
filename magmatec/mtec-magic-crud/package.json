@@ -9,7 +9,8 @@
     "ng2-currency-mask": "^13.0.3",
     "@magmatec/mtec-auto-message-generic": "file:magmatec-mtec-auto-message-generic-0.0.6.tgz",
     "@magmatec/mtec-generic-message-loading": "file:magmatec-mtec-generic-message-loading-0.0.8.tgz",
-    "@magmatec/mtec-simple-table-generic": "file:magmatec-mtec-simple-table-generic-0.1.33.tgz"
+    "@magmatec/mtec-simple-table-generic": "file:magmatec-mtec-simple-table-generic-0.1.33.tgz",
+    "moment": "^2.29.4"
   },
   "dependencies": {
     "tslib": "^2.3.0"

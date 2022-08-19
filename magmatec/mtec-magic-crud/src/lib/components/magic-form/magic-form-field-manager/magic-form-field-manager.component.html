@@ -12,6 +12,11 @@
         placeholder="{{field.name}}"
         autofocus></p-inputMask>
 
+        <p-calendar class="inputMaskGrid" *ngIf="ifFieldIsDate(field)" name="{{field.name}}" [disableControl]="ifFieldHasAnnotation(field, obterRepositoryMetadata().Decorators.DisabledToEdit, obterRepositoryMetadata())"
+        formControlName="{{field.name}}"
+        placeholder="{{field.name}}" [showIcon]="true"
+        ></p-calendar>
+
         <p-inputMask class="inputMaskGrid" unmask="true" *ngIf="ifFieldHasAnnotation(field, obterRepositoryMetadata().Decorators.CnpjMask, obterRepositoryMetadata())" mask="99.999.999/9999-99" type="text" name="{{field.name}}" [disableControl]="ifFieldHasAnnotation(field, obterRepositoryMetadata().Decorators.DisabledToEdit, obterRepositoryMetadata())"
         formControlName="{{field.name}}"
         placeholder="{{field.name}}"

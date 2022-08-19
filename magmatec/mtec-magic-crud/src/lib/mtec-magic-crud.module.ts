@@ -23,7 +23,7 @@ import { MagicFormPrimitiveTypeComponent } from './components/magic-form-primiti
 import { DisableControlDirective } from './components/directives/disable-control.directive';
 import {InputMaskModule} from 'primeng/inputmask';
 import { MagicFormFieldManagerComponent } from './components/magic-form/magic-form-field-manager/magic-form-field-manager.component';
-
+import {CalendarModule} from 'primeng/calendar';
 UtilsPirata.lancarErroSeSistemaPirata();
 
 @NgModule({
@@ -52,7 +52,8 @@ UtilsPirata.lancarErroSeSistemaPirata();
     InputTextareaModule,
     KeyFilterModule,
     CurrencyMaskModule,
-    TooltipModule
+    TooltipModule,
+    CalendarModule
   ],
   exports: [MagicCrudComponent, MagicFormComponent
   ]

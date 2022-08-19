@@ -32,24 +32,26 @@ export class MetadataUtils {
     return retorno;
   }
 
+  // tslint:disable-next-line:member-ordering
   public static toInstanceOfThisType(instanceWithoutType: any, metadataClass: MetadataClass): any {
     const instance = metadataClass.newInstance();
     UtilsObjeto.copiarPropriedadesDoObjetos(instance, instanceWithoutType);
     return instance;
- }
-
- public static toArrayOfTypedObjects(objects: Array<any>, metadataClass: MetadataClass, flagVerifyIfNecessary?: boolean): Array<any> {
-  const retorno = new Array<any>();
-  if (flagVerifyIfNecessary && UtilsObjeto.ifArrayIsTypedObject(objects)) {
-    return objects;
   }
-  objects.forEach(o => {
-    retorno.push(this.toInstanceOfThisType(o, metadataClass));
-  });
 
-  return retorno;
-}
+  // tslint:disable-next-line:member-ordering
+  public static toArrayOfTypedObjects(objects: Array<any>, metadataClass: MetadataClass, flagVerifyIfNecessary?: boolean): Array<any> {
+    const retorno = new Array<any>();
+    if (flagVerifyIfNecessary && UtilsObjeto.ifArrayIsTypedObject(objects)) {
+      return objects;
+    }
+    objects.forEach(o => {
+      retorno.push(this.toInstanceOfThisType(o, metadataClass));
+    });
+    return retorno;
+  }
 
+  // tslint:disable-next-line:member-ordering
   static get(metadata: RepositoryMetadata) {
     return new MetadataUtils(metadata);
   }
@@ -195,6 +197,10 @@ export class MetadataUtils {
 
   ifFieldIsArray(field: Field) {
     return field.type.indexOf('Array') !== -1;
+  }
+
+  ifFieldIsDate(field: Field) {
+    return field.type.indexOf('Date') !== -1;
   }
 
   getGenericTypeOfArrayField(field: Field) {

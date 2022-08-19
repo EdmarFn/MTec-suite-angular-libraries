@@ -198,6 +198,10 @@ export class MagicFormFieldManagerComponent implements OnInit {
     return MetadataUtils.get(this.repositoryMetadata).ifFieldIsArray(field);
   }
 
+  ifFieldIsDate(field: Field) {
+    return MetadataUtils.get(this.repositoryMetadata).ifFieldIsDate(field);
+  }
+
   ifFieldIsBigText(field: Field): boolean {
     return MetadataUtils.get(this.repositoryMetadata).ifFieldHasDecorator(field, this.repositoryMetadata.Decorators.BigText);
   }
@@ -283,7 +287,8 @@ export class MagicFormFieldManagerComponent implements OnInit {
     && !this.ifFieldHasAnnotation(field, repositoryMetadata.Decorators.CnpjMask, repositoryMetadata)
     && !this.ifFieldHasAnnotation(field, repositoryMetadata.Decorators.CpfMask, repositoryMetadata)
     && !this.ifFieldHasAnnotation(field, repositoryMetadata.Decorators.CepMask, repositoryMetadata)
-    && !this.ifFieldIsBoolean(field);
+    && !this.ifFieldIsBoolean(field)
+    && !this.ifFieldIsDate(field);
   }
 
   seFieldDependeDeOutroAindaNulo(field: Field): boolean {
