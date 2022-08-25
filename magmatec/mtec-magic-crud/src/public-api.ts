@@ -33,6 +33,7 @@ export * from './lib/misc/metadata-generator/annotations/cpf-mask';
 export * from './lib/misc/metadata-generator/annotations/cep-mask';
 export * from './lib/misc/metadata-generator/annotations/cnpj-mask';
 export * from './lib/misc/metadata-generator/annotations/tel-mask';
+export * from './lib/misc/metadata-generator/annotations/show-if';
 
 // utils
 export * from './lib/misc/interfaces/utils/Distinguivel';
