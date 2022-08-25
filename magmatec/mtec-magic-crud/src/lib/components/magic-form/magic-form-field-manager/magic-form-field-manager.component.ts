@@ -8,6 +8,7 @@ import { RegistryOfFieldsWithDefaultValue } from '../../../misc/interfaces/utils
 import { RepositorioOpcoes } from '../../../misc/interfaces/utils/RepositorioOpcoes';
 import { ConfigDefaultValue } from '../../../misc/metadata-generator/annotations/default-value';
 import { ConfigDropDown } from '../../../misc/metadata-generator/annotations/dropdown';
+import { ConfigShowIf } from '../../../misc/metadata-generator/annotations/show-if';
 import { Decorator } from '../../../misc/metadata-generator/decorator';
 import { Field } from '../../../misc/metadata-generator/field';
 import { MetadataClass } from '../../../misc/metadata-generator/metadata-class';
@@ -112,8 +113,8 @@ export class MagicFormFieldManagerComponent implements OnInit {
                                 Casse: ${this.metadataClass.name}`);
               }
 
-              const promise = this.brainService
-              .interpretarTextoComElExpression(configDefaultValue.uriToGet, objetoInForm).then((uriToGet: string) => {
+              // tslint:disable-next-line:max-line-length
+              const promise = (this.brainService.interpretarTextoComElExpression(configDefaultValue.uriToGet, objetoInForm, true) as Promise<any>).then((uriToGet: string) => {
                 return this.httpClient.get(uriToGet).toPromise().then((retorno: Array<any>) => {
                   const novoValor = configDefaultValue.nameOfPropertyValue ? retorno[configDefaultValue.nameOfPropertyValue] : retorno;
                   this.valoresDosCamposComDefaultValue.push({field, value: novoValor});
@@ -308,6 +309,42 @@ export class MagicFormFieldManagerComponent implements OnInit {
       });
     }
     return objetoFormulario ? retorno : true;
+  }
+
+  // seFieldPossuiAnnotationShowIfECriterioEhFalso(field: Field): Promise<boolean> {
+  //   return new Promise<boolean>((resolve, reject) => {
+
+  //       const metadataUtils = MetadataUtils.get(this.repositoryMetadata);
+  //       if (metadataUtils.ifFieldHasDecorator(field, this.repositoryMetadata.Decorators.ShowIf)) {
+  //         const declaracaoDecoratorShowIf = this.repositoryMetadata.Decorators.ShowIf;
+  //         const configShowIf: ConfigShowIf = metadataUtils
+  //         .getArgumentOfAnnotation(field,
+  //                                 declaracaoDecoratorShowIf,
+  //                                 declaracaoDecoratorShowIf.parameters.config) as ConfigShowIf;
+  //         this.brainService.interpretarTextoComElExpression(configShowIf.criterio).then(retorno => {
+  //           resolve(Boolean(retorno));
+  //         });
+  //       } else {
+  //         resolve(false);
+  //       }
+  //   });
+
+  // }
+
+  seFieldPossuiAnnotationShowIfECriterioEhFalso(field: Field): boolean {
+        const metadataUtils = MetadataUtils.get(this.repositoryMetadata);
+        if (metadataUtils.ifFieldHasDecorator(field, this.repositoryMetadata.Decorators.ShowIf)) {
+          const declaracaoDecoratorShowIf = this.repositoryMetadata.Decorators.ShowIf;
+          const configShowIf: ConfigShowIf = metadataUtils
+          .getArgumentOfAnnotation(field,
+                                  declaracaoDecoratorShowIf,
+                                  declaracaoDecoratorShowIf.parameters.config) as ConfigShowIf;
+          // tslint:disable-next-line:max-line-length
+          const retornoBS = (this.brainService.interpretarTextoComElExpression(configShowIf.criterio, this.obterObjetoPreenchidoPeloFormulario(), false) as any);
+          return !retornoBS;
+        } else {
+          return false;
+        }
   }
 
   private obterObjetoPreenchidoPeloFormulario(): any {

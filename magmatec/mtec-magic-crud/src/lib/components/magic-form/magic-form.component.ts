@@ -185,7 +185,7 @@ export class MagicFormComponent implements OnInit {
       }
       const objetoInForm = this.obterObjetoPreenchidoPeloFormulario();
       return this.brainService
-      .interpretarTextoComElExpression(configDropDown.uriToGetList, objetoInForm).then((uriToGetList: string) => {
+      .interpretarTextoComElExpression(configDropDown.uriToGetList, objetoInForm, true).then((uriToGetList: string) => {
         return this.httpClient.get(uriToGetList).toPromise().then((listaResponse: Array<any>) => {
           const listaRetorno = configDropDown.propertyOfReturnWithList
           ? UtilsObjeto.obterValorDeUmaPropriedadeNoObjeto(listaResponse, configDropDown.propertyOfReturnWithList)

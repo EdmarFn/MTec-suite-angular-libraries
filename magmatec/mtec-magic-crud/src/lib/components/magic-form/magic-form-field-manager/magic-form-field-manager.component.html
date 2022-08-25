@@ -1,4 +1,4 @@
-<div *ngIf="!ifFieldIsArray(field)" [hidden]="(ifFieldIsId(field) && !ifFieldHasAnnotationDropDown(field, obterRepositoryMetadata())) || seFieldDependeDeOutroAindaNulo(field) || (ifFieldHasAnnotation(field, obterRepositoryMetadata().Decorators.HiddenIfNullOrEmpty, obterRepositoryMetadata()) && seValorDoFieldEstaNuloNoForm(field))"  class="col-3">
+<div *ngIf="!ifFieldIsArray(field)" [hidden]="(ifFieldIsId(field) && !ifFieldHasAnnotationDropDown(field, obterRepositoryMetadata())) || seFieldDependeDeOutroAindaNulo(field) || (ifFieldHasAnnotation(field, obterRepositoryMetadata().Decorators.HiddenIfNullOrEmpty, obterRepositoryMetadata()) && seValorDoFieldEstaNuloNoForm(field)) || seFieldPossuiAnnotationShowIfECriterioEhFalso(field)"  class="col-3">
     <div class="col-12">
     <label style="font-weight: bold;" for="{{field.name}}">{{getLabelOfField(field) | titlecase }}</label>
   </div>
