@@ -1,6 +1,6 @@
 {
   "name": "@magmatec/mtec-magic-crud",
-  "version": "0.0.19",
+  "version": "0.0.20",
   "peerDependencies": {
     "@angular/common": "^14.0.0",
     "@angular/core": "^14.0.0",
